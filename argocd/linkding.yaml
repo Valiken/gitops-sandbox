@@ -1,17 +1,17 @@
 apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:
-  name: linkdig
+  name: linkding
   namespace: argocd
 spec:
   project: default
   source:
     repoURL: https://github.com/Valiken/gitops-sandbox.git
     targetRevision: main
-    path: apps/linkdig
+    path: apps/linkding
   destination:
     server: https://kubernetes.default.svc
-    namespace: linkdig
+    namespace: linkding
   syncPolicy:
     automated:
       prune: true      # deleted from Git = deleted from the cluster
