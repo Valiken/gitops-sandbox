@@ -1,0 +1,20 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: linkdig
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/Valiken/gitops-sandbox.git
+    targetRevision: main
+    path: apps/linkdig
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: linkdig
+  syncPolicy:
+    automated:
+      prune: true      # deleted from Git = deleted from the cluster
+      selfHeal: true   # hand edits get reverted
+    syncOptions:
+      - CreateNamespace=true
